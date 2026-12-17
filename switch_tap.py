@@ -1,0 +1,6 @@
+p = "/home/tutu/CVE-2025-29384-FirmAE/ac9_boot2.py"
+s = open(p).read()
+s = s.replace("'-netdev','user,id=n0,hostfwd=tcp::8080-192.168.0.1:80',",
+              "'-netdev','tap,id=n0,ifname=tap2_0,script=no',")
+open(p, "w").write(s)
+print([l for l in s.splitlines() if 'netdev' in l])
